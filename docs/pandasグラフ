@@ -1,0 +1,52 @@
+Pandasなら、plot() の subplots=True を使えば、105列それぞれの折れ線グラフを一括で表示できます。
+
+105列のグラフを一覧表示する
+
+import pandas as pd
+import matplotlib.pyplot as plt
+# CSV読み込み
+df = pd.read_csv("data.csv")
+# 各列の折れ線グラフを5列×21行で表示
+df.plot(
+    kind="line",
+    subplots=True,
+    layout=(21, 5),
+    figsize=(20, 42),
+    sharex=False,
+    sharey=False,
+    legend=False,
+    title=list(df.columns)
+)
+# グラフ間の余白を調整
+plt.tight_layout()
+# グラフを表示
+plt.show()
+
+イメージとしては以下のようになります。
+
+⋮105列分を一覧表示（ダミーデータによるイメージ）
+
+パラメータの意味
+
+パラメータ	意味
+subplots=True	列ごとにグラフを分離
+layout=(21, 5)	縦21行、横5列
+figsize=(20, 42)	全体の描画サイズ
+sharex=False	X軸を個別管理
+sharey=False	Y軸を個別管理
+legend=False	凡例を非表示
+
+画像として保存する場合
+
+plt.show() の前に以下を追加してください。
+
+plt.savefig("all_columns.png", dpi=150, bbox_inches="tight")
+
+105列もあるので、個人的には画像として保存し、スクロールしながら確認する方法がおすすめです。
+
+なお、今回は横軸をCSVの行番号、縦軸を各列の数値とする前提です。文字列の列が混在している場合は、読み込み後に以下を追加してください。
+
+# 数値型の列だけを抽出する
+df = df.select_dtypes(include="number")
+
+これなら異常値や周期性、値の急変、一定値のまま推移している列などをざっと確認できます。
